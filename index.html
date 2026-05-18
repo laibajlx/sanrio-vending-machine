@@ -1,49 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>🎀 Sanrio Plushie Vending Machine</title>
-  <link rel="stylesheet" href="style.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <title>Sanrio Crane Game</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet"/>
 </head>
 <body>
-
-  <div class="scene">
-    <h1 class="title">🎀 Sanrio Plushie Machine 🖤</h1>
-
-    <div class="machine">
-
-      <!-- Coin display -->
-      <div class="coin-bar">
-        <span class="coin-label">💰 Coins: <span id="coin-count">0</span></span>
-        <button class="coin-btn" onclick="insertCoin()">Insert Coin (+1)</button>
-        <button class="coin-btn refund" onclick="refundCoins()">Refund</button>
-      </div>
-
-      <!-- Item grid -->
-      <div class="glass-panel">
-        <div class="items-grid" id="items-grid">
-          <!-- Items injected by JS -->
-        </div>
-      </div>
-
-      <!-- Message display -->
-      <div class="message-box" id="message-box">
-        👆 Insert coins, then pick a plushie!
-      </div>
-
-      <!-- Dispense tray -->
-      <div class="tray">
-        <div class="tray-label">✨ Dispense Tray</div>
-        <div class="tray-contents" id="tray-contents">
-          <!-- dispensed item appears here -->
-        </div>
-      </div>
-
+  <div id="wrap">
+    <div id="topbar">
+      <span>Sanrio Crane Game</span>
+      <span id="cred">Credits: 3</span>
+    </div>
+    <div id="cw">
+      <canvas id="c" width="472" height="360"></canvas>
+    </div>
+    <div id="msgbox">Insert a coin, move the claw, then drop!</div>
+    <div id="btns">
+      <button id="bcoin">+ Coin</button>
+      <button id="bleft">Left</button>
+      <button id="bright">Right</button>
+      <button id="bdrop">Drop!</button>
+    </div>
+    <div id="tray">
+      <div id="tray-lbl">Your plushies:</div>
     </div>
   </div>
-
   <script src="game.js"></script>
 </body>
 </html>
