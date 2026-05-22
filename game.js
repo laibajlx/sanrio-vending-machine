@@ -1,4 +1,3 @@
-// Sanrio Crane Game — game.js
 
 const cv = document.getElementById('c');
 const ctx = cv.getContext('2d');
@@ -10,7 +9,7 @@ let clawX = W / 2, clawY = RAIL;
 let open = true, gripped = null;
 let phase = 'idle', dropTgt = FLOOR - 20;
 
-// --- Draw Hello Kitty ---
+//hello kitty 
 function hk(ctx, cx, cy, s) {
   const w = s, h = s * 1.1;
   // body
@@ -47,7 +46,7 @@ function hk(ctx, cx, cy, s) {
   ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(bx, by + h * .02, w * .04, 0, Math.PI * 2); ctx.fill();
 }
 
-// --- Draw Kuromi ---
+//kuromi
 function kuromi(ctx, cx, cy, s) {
   const w = s, h = s * 1.1;
   // white body base
@@ -95,13 +94,13 @@ function kuromi(ctx, cx, cy, s) {
   ctx.fillStyle = '#cc88ff'; ctx.beginPath(); ctx.arc(bx, by + h * .02, w * .04, 0, Math.PI * 2); ctx.fill();
 }
 
-// --- Plushie types ---
+//plushie types
 const TYPES = [
   { name: 'Hello Kitty', draw: hk,     bc: '#ffccdd' },
   { name: 'Kuromi',      draw: kuromi, bc: '#e8d0ff' },
 ];
 
-// --- Spawn plushies ---
+
 function makePlushies() {
   const arr = [];
   const cols = 6;
@@ -120,7 +119,7 @@ function makePlushies() {
 
 let plushies = makePlushies();
 
-// --- Draw background ---
+// bckgrnd
 function drawBg() {
   ctx.fillStyle = '#160830'; ctx.fillRect(0, 0, W, H);
   for (let i = 0; i < 40; i++) {
@@ -138,7 +137,7 @@ function drawBg() {
   }
 }
 
-// --- Draw a plushie ---
+
 function drawPlushie(p) {
   if (!p.alive) return;
   ctx.save();
@@ -150,7 +149,7 @@ function drawPlushie(p) {
   ctx.restore();
 }
 
-// --- Draw claw ---
+//claw machine
 function drawClaw() {
   const cx = clawX, cy = clawY;
   ctx.strokeStyle = '#c9a0dcaa'; ctx.lineWidth = 2;
@@ -175,7 +174,6 @@ function draw() {
   drawClaw();
 }
 
-// --- Game loop ---
 function tick() {
   if (phase === 'dropping') {
     clawY += DROP_SPD;
@@ -211,7 +209,7 @@ function tick() {
 }
 requestAnimationFrame(tick);
 
-// --- Helpers ---
+
 function setMsg(t) { document.getElementById('msgbox').textContent = t; }
 function updCred()  { document.getElementById('cred').textContent = 'Credits: ' + credits; }
 function setBtns(e) { ['bleft','bright','bdrop'].forEach(id => { document.getElementById(id).disabled = !e; }); }
@@ -222,7 +220,7 @@ function addTray(p) {
   document.getElementById('tray').appendChild(d);
 }
 
-// --- Controls ---
+
 document.getElementById('bcoin').addEventListener('click', () => {
   credits++; updCred(); setMsg('Coin in! Move claw, then drop!'); setBtns(true);
 });
